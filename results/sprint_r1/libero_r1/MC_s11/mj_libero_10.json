@@ -1,0 +1,82 @@
+{
+  "suites": {
+    "libero_10": {
+      "sr": 0.13333333333333333,
+      "n_episodes": 30,
+      "p50_latency_ms": 7.434146499917915,
+      "p95_latency_ms": 8.895571749781084
+    }
+  },
+  "per_task": [
+    {
+      "suite": "libero_10",
+      "task_id": 0,
+      "language": "put both the alphabet soup and the tomato sauce in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 1,
+      "language": "put both the cream cheese box and the butter in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 2,
+      "language": "turn on the stove and put the moka pot on it",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 3,
+      "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 4,
+      "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 5,
+      "language": "pick up the book and place it in the back compartment of the caddy",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 6,
+      "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 7,
+      "language": "put both the alphabet soup and the cream cheese box in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 8,
+      "language": "put both moka pots on the stove",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 9,
+      "language": "put the yellow and white mug in the microwave and close it",
+      "sr": 0.0
+    }
+  ],
+  "overall_macro_sr": 0.13333333333333333,
+  "latency_ms": {
+    "p50": 7.434146499917915,
+    "p95": 8.895571749781084,
+    "p99": 11.49355934995584,
+    "max": 386.36842500000057
+  },
+  "elapsed_sec": 398.8,
+  "arm": "MC",
+  "suite": "libero_10"
+}

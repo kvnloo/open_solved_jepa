@@ -1,0 +1,82 @@
+{
+  "suites": {
+    "libero_object": {
+      "sr": 0.4666666666666667,
+      "n_episodes": 30,
+      "p50_latency_ms": 7.09083249989817,
+      "p95_latency_ms": 12.173989000098118
+    }
+  },
+  "per_task": [
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "language": "pick up the alphabet soup and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 1,
+      "language": "pick up the cream cheese and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 2,
+      "language": "pick up the salad dressing and place it in the basket",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 3,
+      "language": "pick up the bbq sauce and place it in the basket",
+      "sr": 0.6666666666666666
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 4,
+      "language": "pick up the ketchup and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 5,
+      "language": "pick up the tomato sauce and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 6,
+      "language": "pick up the butter and place it in the basket",
+      "sr": 0.6666666666666666
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 7,
+      "language": "pick up the milk and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 8,
+      "language": "pick up the chocolate pudding and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 9,
+      "language": "pick up the orange juice and place it in the basket",
+      "sr": 1.0
+    }
+  ],
+  "overall_macro_sr": 0.4666666666666667,
+  "latency_ms": {
+    "p50": 7.09083249989817,
+    "p95": 12.173989000098118,
+    "p99": 16.067291680146806,
+    "max": 296.6557629997624
+  },
+  "elapsed_sec": 357.0,
+  "arm": "DS",
+  "suite": "libero_object"
+}

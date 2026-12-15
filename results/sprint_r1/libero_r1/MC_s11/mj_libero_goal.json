@@ -1,0 +1,82 @@
+{
+  "suites": {
+    "libero_goal": {
+      "sr": 0.26666666666666666,
+      "n_episodes": 30,
+      "p50_latency_ms": 7.636793000074249,
+      "p95_latency_ms": 9.401684500062402
+    }
+  },
+  "per_task": [
+    {
+      "suite": "libero_goal",
+      "task_id": 0,
+      "language": "open the middle drawer of the cabinet",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 1,
+      "language": "put the bowl on the stove",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 2,
+      "language": "put the wine bottle on top of the cabinet",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 3,
+      "language": "open the top drawer and put the bowl inside",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 4,
+      "language": "put the bowl on top of the cabinet",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 5,
+      "language": "push the plate to the front of the stove",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 6,
+      "language": "put the cream cheese in the bowl",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 7,
+      "language": "turn on the stove",
+      "sr": 0.6666666666666666
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 8,
+      "language": "put the bowl on the plate",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 9,
+      "language": "put the wine bottle on the rack",
+      "sr": 0.3333333333333333
+    }
+  ],
+  "overall_macro_sr": 0.26666666666666666,
+  "latency_ms": {
+    "p50": 7.636793000074249,
+    "p95": 9.401684500062402,
+    "p99": 12.408845799973276,
+    "max": 417.21169299989924
+  },
+  "elapsed_sec": 331.2,
+  "arm": "MC",
+  "suite": "libero_goal"
+}

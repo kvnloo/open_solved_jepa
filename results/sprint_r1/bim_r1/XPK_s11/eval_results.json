@@ -1,0 +1,71 @@
+{
+  "clean": {
+    "n_episodes": 15,
+    "sr": 0.13333333333333333,
+    "initial_grasp_rate": 0.4666666666666667,
+    "wrong_object_grasp_rate": 0.0,
+    "transfer_given_grasp_rate": 0.2857142857142857,
+    "n_initial_grasp": 7,
+    "plan_latency_ms": {
+      "p50": 9.577362000072753,
+      "p95": 11.65512319976187,
+      "p99": 11.96372195981894,
+      "max": 12.18182800039358,
+      "n": 665
+    },
+    "encoder_eff_rank": 21.764148712158203,
+    "projector_eff_rank": 13.438023567199707
+  },
+  "midair_yank": {
+    "n_episodes": 15,
+    "sr": 0.0,
+    "initial_grasp_rate": 0.3333333333333333,
+    "wrong_object_grasp_rate": 0.0,
+    "transfer_given_grasp_rate": 0.4,
+    "n_initial_grasp": 5,
+    "plan_latency_ms": {
+      "p50": 9.592974000042886,
+      "p95": 11.748669799817435,
+      "p99": 12.056533840168413,
+      "max": 12.191458999950555,
+      "n": 705
+    },
+    "encoder_eff_rank": 19.852100372314453,
+    "projector_eff_rank": 11.073895454406738
+  },
+  "clutter_2red": {
+    "n_episodes": 15,
+    "sr": 0.26666666666666666,
+    "initial_grasp_rate": 0.4666666666666667,
+    "wrong_object_grasp_rate": 0.0,
+    "transfer_given_grasp_rate": 0.5714285714285714,
+    "n_initial_grasp": 7,
+    "plan_latency_ms": {
+      "p50": 9.424000000308297,
+      "p95": 11.314602500078763,
+      "p99": 11.835419999988517,
+      "max": 12.319721000039863,
+      "n": 631
+    },
+    "encoder_eff_rank": 22.030963897705078,
+    "projector_eff_rank": 12.651946067810059
+  },
+  "overall": {
+    "mean_sr": 0.13333333333333333,
+    "plan_latency_ms": {
+      "p50": 9.542911000153254,
+      "p95": 11.676073000217002,
+      "p99": 11.964729999817791,
+      "max": 12.319721000039863,
+      "n": 2001
+    },
+    "latency_within_budget_p99": false,
+    "latency_budget_ms": 6.0,
+    "eval_seeds": [
+      200,
+      214
+    ]
+  },
+  "arm": "XPK",
+  "seed": 11
+}

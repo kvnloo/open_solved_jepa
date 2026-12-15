@@ -1,0 +1,71 @@
+{
+  "alignment": {
+    "val_tangent_cos": 0.6091469962246872,
+    "val_tangent_cka": 0.6117490530014038,
+    "retrieval_r1_all_suites": 0.5375,
+    "retrieval_r1_libero_goal": 0.9,
+    "encoder_eff_rank": 51.533416748046875,
+    "projector_eff_rank": 36.75349426269531
+  },
+  "counterfactual_reversal": {
+    "overall_motor_reversal_rate": 0.7722222222222223,
+    "overall_latent_reversal_rate": 0.8444444444444444,
+    "categories": {
+      "turn_on_off": {
+        "n": 30,
+        "motor_reversal_rate": 0.9666666666666667,
+        "latent_reversal_rate": 1.0,
+        "mean_pos_neg_action_cos": -0.8429546266794204,
+        "mean_fiber_cos": -0.9987506866455078,
+        "mean_locus_cos": 0.978522777557373
+      },
+      "pick_up_put_down": {
+        "n": 30,
+        "motor_reversal_rate": 0.8333333333333334,
+        "latent_reversal_rate": 1.0,
+        "mean_pos_neg_action_cos": -0.6092671518524487,
+        "mean_fiber_cos": -0.9999986886978149,
+        "mean_locus_cos": 0.9739099740982056
+      },
+      "push_pull": {
+        "n": 30,
+        "motor_reversal_rate": 1.0,
+        "latent_reversal_rate": 1.0,
+        "mean_pos_neg_action_cos": -0.9301619827747345,
+        "mean_fiber_cos": -0.9446659088134766,
+        "mean_locus_cos": 0.9544087648391724
+      },
+      "put_in_take_out": {
+        "n": 30,
+        "motor_reversal_rate": 1.0,
+        "latent_reversal_rate": 1.0,
+        "mean_pos_neg_action_cos": -0.8470587365329265,
+        "mean_fiber_cos": -0.989421010017395,
+        "mean_locus_cos": 0.9716655611991882
+      },
+      "open_close": {
+        "n": 30,
+        "motor_reversal_rate": 0.03333333333333333,
+        "latent_reversal_rate": 0.06666666666666667,
+        "mean_pos_neg_action_cos": 0.8246488738805056,
+        "mean_fiber_cos": -0.195020854473114,
+        "mean_locus_cos": 0.9826170206069946
+      },
+      "left_right": {
+        "n": 30,
+        "motor_reversal_rate": 0.8,
+        "latent_reversal_rate": 1.0,
+        "mean_pos_neg_action_cos": -0.5674091676870981,
+        "mean_fiber_cos": -0.7331247329711914,
+        "mean_locus_cos": 0.9955333471298218
+      }
+    }
+  },
+  "unseen_adverb_scaling": {
+    "unseen_adverb_scaling_accuracy": 0.14375,
+    "mean_fast_to_slow_motor_speed_ratio": 1.0018117592840152,
+    "mean_fast_to_slow_tangent_norm_ratio": 0.9696115772606847,
+    "mean_direction_preservation_cos": 0.9976541174575686,
+    "num_trials": 160
+  }
+}

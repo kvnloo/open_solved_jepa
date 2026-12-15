@@ -1,0 +1,5 @@
+{
+  "clean_white_table_sr": 0.2,
+  "midair_human_perturbation_sr": 0.1,
+  "cluttered_duplicate_red_blocks_sr": 0.0
+}

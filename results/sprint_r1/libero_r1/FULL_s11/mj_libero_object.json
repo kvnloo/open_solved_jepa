@@ -1,0 +1,82 @@
+{
+  "suites": {
+    "libero_object": {
+      "sr": 0.0,
+      "n_episodes": 30,
+      "p50_latency_ms": 8.236453000108668,
+      "p95_latency_ms": 9.897278049902525
+    }
+  },
+  "per_task": [
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "language": "pick up the alphabet soup and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 1,
+      "language": "pick up the cream cheese and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 2,
+      "language": "pick up the salad dressing and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 3,
+      "language": "pick up the bbq sauce and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 4,
+      "language": "pick up the ketchup and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 5,
+      "language": "pick up the tomato sauce and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 6,
+      "language": "pick up the butter and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 7,
+      "language": "pick up the milk and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 8,
+      "language": "pick up the chocolate pudding and place it in the basket",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 9,
+      "language": "pick up the orange juice and place it in the basket",
+      "sr": 0.0
+    }
+  ],
+  "overall_macro_sr": 0.0,
+  "latency_ms": {
+    "p50": 8.236453000108668,
+    "p95": 9.897278049902525,
+    "p99": 13.303575300274133,
+    "max": 367.62576099999933
+  },
+  "elapsed_sec": 330.9,
+  "arm": "FULL",
+  "suite": "libero_object"
+}

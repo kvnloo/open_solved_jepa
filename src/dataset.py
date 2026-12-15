@@ -82,7 +82,7 @@ class SigLIPEmbedder:
                 inp = self.processor(
                     text=chunk, padding="max_length", truncation=True, return_tensors="pt"
                 ).to(self.device)
-                feats = F.normalize(self.model.get_text_features(**inp).float(), dim=-1).cpu()
+                _out = self.model.get_text_features(**inp); _t = _out.pooler_output if hasattr(_out, "pooler_output") else _out; feats = F.normalize(_t.float(), dim=-1).cpu()
                 for t, f in zip(chunk, feats):
                     self._cache[t] = f
         return torch.stack([self._cache[t] for t in texts], dim=0)

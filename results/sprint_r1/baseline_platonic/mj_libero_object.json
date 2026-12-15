@@ -1,0 +1,82 @@
+{
+  "suites": {
+    "libero_object": {
+      "sr": 0.7333333333333333,
+      "n_episodes": 30,
+      "p50_latency_ms": 9.921962000134954,
+      "p95_latency_ms": 13.40662275026716
+    }
+  },
+  "per_task": [
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "language": "pick up the alphabet soup and place it in the basket",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 1,
+      "language": "pick up the cream cheese and place it in the basket",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 2,
+      "language": "pick up the salad dressing and place it in the basket",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 3,
+      "language": "pick up the bbq sauce and place it in the basket",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 4,
+      "language": "pick up the ketchup and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 5,
+      "language": "pick up the tomato sauce and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 6,
+      "language": "pick up the butter and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 7,
+      "language": "pick up the milk and place it in the basket",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 8,
+      "language": "pick up the chocolate pudding and place it in the basket",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 9,
+      "language": "pick up the orange juice and place it in the basket",
+      "sr": 1.0
+    }
+  ],
+  "overall_macro_sr": 0.7333333333333333,
+  "latency_ms": {
+    "p50": 9.921962000134954,
+    "p95": 13.40662275026716,
+    "p99": 17.62021309996269,
+    "max": 502.7573530001064
+  },
+  "elapsed_sec": 410.0,
+  "arm": "BASE_PLATONIC",
+  "suite": "libero_object"
+}

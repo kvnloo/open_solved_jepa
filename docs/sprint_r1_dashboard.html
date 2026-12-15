@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>open_solved_jepa 3-Wall Sprint Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #e5e7eb);
+  }
+  .wrap { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 540px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.12));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #9ca3af);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    line-height: 1.15;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin-top: 4px;
+  }
+  .good { color: var(--success, #22c55e); }
+  .warn { color: var(--warning, #f59e0b); }
+  .info { color: var(--info, #38bdf8); }
+  .panel {
+    background: var(--card, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.12));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .panel-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin-bottom: 8px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  svg { width: 100%; display: block; overflow: visible; }
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(255,255,255,0.10));
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; font-family: var(--font-sans, sans-serif); font-weight: 500; }
+  th { color: var(--muted-foreground, #9ca3af); font-weight: 600; font-size: 10.5px; }
+  .hi { font-weight: 700; color: var(--success, #22c55e); }
+  .lo { color: var(--destructive, #ef4444); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Wall 2: Open vs Close</div>
+      <div class="kpi-val good">0.0% → 96.7%</div>
+      <div class="kpi-sub">DS contrastive residual (+96.7 pp, 100% lat)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Wall 3: Clutter 2-Red</div>
+      <div class="kpi-val good">0.0% → 46.7%</div>
+      <div class="kpi-sub">XPKR 100% xfer|grasp, 0% wrong obj</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Wall 3: Clean &amp; Yank</div>
+      <div class="kpi-val info">93.3% / 20.0%</div>
+      <div class="kpi-sub">B2 Clean 93.3%; XPKRY #1 Mean 35.6%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">LIBERO R@1 &amp; Adv</div>
+      <div class="kpi-val warn">96.9% / 44.4%</div>
+      <div class="kpi-sub">R@1 +5.0 pp (R); Adv 2× (FULL); ~$26</div>
+    </div>
+  </div>
+
+  <!-- WALL 3 CHART -->
+  <div class="panel">
+    <div class="panel-hdr">
+      <h3 class="panel-title">Wall 3 — 3-Cam 14-DoF Bimanual Handoff Ladder (435 Live MuJoCo Episodes)</h3>
+      <span class="panel-note">15 locked eps/regime · seed 11</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#3b82f6)"></span>Clean SR</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#22c55e)"></span>Duplicate-Red Clutter SR</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3,#f59e0b)"></span>Mid-Air Yank SR</span>
+    </div>
+    <div id="chart-wall3" style="height:225px;"></div>
+  </div>
+
+  <!-- WALL 2 CHART -->
+  <div class="panel">
+    <div class="panel-hdr">
+      <h3 class="panel-title">Wall 2 — Zero-Shot Counterfactual Motor Reversal (6 Axes, 180 Trials) &amp; Unseen Adverbs</h3>
+      <span class="panel-note">BASE vs DS vs FULL · zero leakage</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground,#6b7280)"></span>BASE_PLATONIC (68.9% rev / 23.1% adv)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#22c55e)"></span>DS Contrastive Lex (88.3% rev / 96.7% OC)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4,#a855f7)"></span>FULL (100% lat rev / 44.4% adv)</span>
+    </div>
+    <div id="chart-wall2" style="height:215px;"></div>
+  </div>
+
+  <!-- WALL 1 CHART + TABLE -->
+  <div class="panel">
+    <div class="panel-hdr">
+      <h3 class="panel-title">Wall 1 — LIBERO-40 Live Closed-Loop 3D MuJoCo (6 Arms × 40 Tasks = 720 Episodes)</h3>
+      <span class="panel-note">Honest falsification + diagnostic readback</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#3b82f6)"></span>Macro SR</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5,#ec4899)"></span>LIBERO-10 (Wall 1)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#22c55e)"></span>LIBERO-Spatial</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3,#f59e0b)"></span>40-Task R@1</span>
+    </div>
+    <div id="chart-wall1" style="height:215px;"></div>
+    <div class="tbl-wrap" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr>
+            <th>LIBERO Arm</th>
+            <th>Macro</th>
+            <th>Spatial</th>
+            <th>Object</th>
+            <th>Goal</th>
+            <th>LIBERO-10</th>
+            <th>R@1</th>
+            <th>OC Rev</th>
+            <th>Adv</th>
+            <th>zRk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>BASE_PLATONIC</td><td class="hi">54.2%</td><td>50.0%</td><td class="hi">73.3%</td><td class="hi">76.7%</td><td class="hi">16.7%</td><td>91.9%</td><td class="lo">0.0%</td><td>23.1%</td><td>34.0</td></tr>
+          <tr><td>DS (ContrastLex)</td><td>39.2%</td><td>50.0%</td><td>46.7%</td><td>50.0%</td><td>10.0%</td><td>94.4%</td><td class="hi">96.7%</td><td>13.1%</td><td class="lo">1.7</td></tr>
+          <tr><td>M (Anchor+GRU)</td><td>29.2%</td><td class="hi">56.7%</td><td>23.3%</td><td>30.0%</td><td>6.7%</td><td>76.9%</td><td class="lo">0.0%</td><td>35.0%</td><td class="hi">36.9</td></tr>
+          <tr><td>R (Rollout-SADL)</td><td>28.3%</td><td>26.7%</td><td>43.3%</td><td>36.7%</td><td>6.7%</td><td class="hi">96.9%</td><td>6.7%</td><td>13.1%</td><td>10.7</td></tr>
+          <tr><td>MC (+ClauseAttn)</td><td>20.0%</td><td>30.0%</td><td>10.0%</td><td>26.7%</td><td>13.3%</td><td>53.8%</td><td>3.3%</td><td>14.4%</td><td>36.8</td></tr>
+          <tr><td>FULL (MC+R+DS+O+Q)</td><td class="lo">5.8%</td><td>20.0%</td><td class="lo">0.0%</td><td class="lo">3.3%</td><td class="lo">0.0%</td><td>59.4%</td><td>43.3%</td><td class="hi">44.4%</td><td>28.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function drawGroupedBar(containerId, groups, seriesColors, yMax, height) {
+  const el = document.getElementById(containerId);
+  const W = 680, H = height;
+  const padL = 34, padR = 10, padT = 14, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const gW = plotW / groups.length;
+  const nS = seriesColors.length;
+  const barGap = 2;
+  const groupPad = Math.max(8, gW * 0.18);
+  const barW = Math.max(5, (gW - groupPad - barGap * (nS - 1)) / nS);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+  for (let tick = 0; tick <= 4; tick++) {
+    const val = (yMax * tick) / 4;
+    const y = padT + plotH - (val / yMax) * plotH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>`;
+    svg += `<text x="${padL - 5}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity="0.6" font-family="var(--font-mono,monospace)">${val}%</text>`;
+  }
+
+  groups.forEach((g, gi) => {
+    const gx = padL + gi * gW + groupPad / 2;
+    g.vals.forEach((v, si) => {
+      const h = Math.max(1.5, (v / yMax) * plotH);
+      const x = gx + si * (barW + barGap);
+      const y = padT + plotH - h;
+      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${seriesColors[si]}" fill-opacity="0.9"/>`;
+      if (v >= 15 || (g.showAll && v > 0)) {
+        svg += `<text x="${(x + barW/2).toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="600" fill="currentColor" fill-opacity="0.88" font-family="var(--font-mono,monospace)">${Math.round(v)}</text>`;
+      }
+    });
+    const cx = padL + gi * gW + gW / 2;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.85">${g.label}</text>`;
+    if (g.sub) {
+      svg += `<text x="${cx.toFixed(1)}" y="${H - 1}" text-anchor="middle" font-size="8.5" fill="currentColor" fill-opacity="0.55" font-family="var(--font-mono,monospace)">${g.sub}</text>`;
+    }
+  });
+
+  svg += `</svg>`;
+  el.innerHTML = svg;
+}
+
+drawGroupedBar("chart-wall3", [
+  { label: "Upstream", sub: "10% avg", vals: [20.0, 0.0, 10.0], showAll: true },
+  { label: "B0", sub: "20% avg", vals: [60.0, 0.0, 0.0] },
+  { label: "B1", sub: "22% avg", vals: [66.7, 0.0, 0.0] },
+  { label: "B2", sub: "31% avg", vals: [93.3, 0.0, 0.0] },
+  { label: "X", sub: "22% avg", vals: [40.0, 26.7, 0.0] },
+  { label: "XP", sub: "18% avg", vals: [20.0, 33.3, 0.0] },
+  { label: "XPK", sub: "13% avg", vals: [13.3, 26.7, 0.0] },
+  { label: "XPR", sub: "24% avg", vals: [46.7, 26.7, 0.0] },
+  { label: "XPKR", sub: "31% avg", vals: [46.7, 46.7, 0.0] },
+  { label: "XPKRY", sub: "36% #1", vals: [46.7, 40.0, 20.0], showAll: true },
+], ["var(--chart-1,#3b82f6)", "var(--chart-2,#22c55e)", "var(--chart-3,#f59e0b)"], 100, 225);
+
+drawGroupedBar("chart-wall2", [
+  { label: "Open/Close", sub: "Wall 2", vals: [0.0, 96.7, 43.3], showAll: true },
+  { label: "Turn On/Off", vals: [50.0, 90.0, 53.3] },
+  { label: "Pick/Put", vals: [93.3, 93.3, 56.7] },
+  { label: "Push/Pull", vals: [96.7, 100.0, 60.0] },
+  { label: "In/Out", vals: [96.7, 93.3, 53.3] },
+  { label: "Left/Right", vals: [76.7, 56.7, 43.3] },
+  { label: "Overall Rev", vals: [68.9, 88.3, 51.7] },
+  { label: "Unseen Adv", sub: "160 tr", vals: [23.1, 13.1, 44.4], showAll: true },
+], ["var(--muted-foreground,#6b7280)", "var(--chart-2,#22c55e)", "var(--chart-4,#a855f7)"], 100, 215);
+
+drawGroupedBar("chart-wall1", [
+  { label: "BASE", sub: "2200 st", vals: [54.2, 16.7, 50.0, 91.9], showAll: true },
+  { label: "DS", sub: "Contrast", vals: [39.2, 10.0, 50.0, 94.4] },
+  { label: "M", sub: "Anc+GRU", vals: [29.2, 6.7, 56.7, 76.9] },
+  { label: "R", sub: "RollSADL", vals: [28.3, 6.7, 26.7, 96.9] },
+  { label: "MC", sub: "Clause", vals: [20.0, 13.3, 30.0, 53.8] },
+  { label: "FULL", sub: "Composed", vals: [5.8, 0.0, 20.0, 59.4] },
+], ["var(--chart-1,#3b82f6)", "var(--chart-5,#ec4899)", "var(--chart-2,#22c55e)", "var(--chart-3,#f59e0b)"], 100, 215);
+</script>
+</body>
+</html>

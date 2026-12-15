@@ -1,0 +1,82 @@
+{
+  "suites": {
+    "libero_spatial": {
+      "sr": 0.26666666666666666,
+      "n_episodes": 30,
+      "p50_latency_ms": 6.216449000021385,
+      "p95_latency_ms": 7.384081150144082
+    }
+  },
+  "per_task": [
+    {
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "sr": 1.0
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 1,
+      "language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "sr": 0.6666666666666666
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 2,
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "sr": 0.6666666666666666
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 3,
+      "language": "pick up the black bowl on the cookie box and place it on the plate",
+      "sr": 0.3333333333333333
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 4,
+      "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 5,
+      "language": "pick up the black bowl on the ramekin and place it on the plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 6,
+      "language": "pick up the black bowl next to the cookie box and place it on the plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 7,
+      "language": "pick up the black bowl on the stove and place it on the plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 8,
+      "language": "pick up the black bowl next to the plate and place it on the plate",
+      "sr": 0.0
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 9,
+      "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "sr": 0.0
+    }
+  ],
+  "overall_macro_sr": 0.26666666666666666,
+  "latency_ms": {
+    "p50": 6.216449000021385,
+    "p95": 7.384081150144082,
+    "p99": 11.734525899764789,
+    "max": 321.42023500000505
+  },
+  "elapsed_sec": 417.1,
+  "arm": "R",
+  "suite": "libero_spatial"
+}
