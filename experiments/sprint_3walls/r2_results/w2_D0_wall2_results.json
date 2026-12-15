@@ -1,0 +1,98 @@
+{
+  "arm": "D0",
+  "args": {
+    "arm": "D0",
+    "base_ckpt": "/tmp/osj/ckpts/platonic_intact.pt",
+    "repo_root": "/tmp/osj/repo",
+    "siglip_dir": "google/siglip-base-patch16-224",
+    "cache": "/tmp/osj/out/w2_cache.pt",
+    "suites": "libero_spatial,libero_object,libero_goal,libero_10",
+    "eval_episodes": 3,
+    "steps": 1500,
+    "batch_size": 256,
+    "lr": 0.001,
+    "seed": 11,
+    "device": null,
+    "skip_live": true,
+    "skip_offline": false,
+    "load_sidecar": null,
+    "out_dir": "/tmp/osj/out/w2_D0",
+    "gcs_sync": "gs://kraj-gpu-credits-phase0/open-solved-jepa-sprint/r2b_results/w2_D0",
+    "merge": null
+  },
+  "base_fingerprint": "a3bb83605eb96cc8c05490279f96948c271477c60c51e703161d00e6b958b448",
+  "base_unchanged": true,
+  "train": {},
+  "gates": {
+    "open_close_min": 29,
+    "left_right_min": 29,
+    "latent_rev": 180,
+    "adverb_min": 129,
+    "macro_min": 65
+  },
+  "offline": {
+    "counterfactual": {
+      "trials": 180,
+      "full_action_reversal": 124,
+      "projected_axis_reversal": null,
+      "latent_reversal": 151,
+      "categories": {
+        "turn_on_off": {
+          "n": 30,
+          "full_action_reversal": 15,
+          "projected_axis_reversal": null,
+          "latent_reversal": 30,
+          "pos_matches_demo_direction": 15,
+          "mean_pos_neg_action_cos": -0.7383213291565577
+        },
+        "pick_up_put_down": {
+          "n": 30,
+          "full_action_reversal": 28,
+          "projected_axis_reversal": null,
+          "latent_reversal": 30,
+          "pos_matches_demo_direction": 30,
+          "mean_pos_neg_action_cos": -0.6922290697693825
+        },
+        "push_pull": {
+          "n": 30,
+          "full_action_reversal": 29,
+          "projected_axis_reversal": null,
+          "latent_reversal": 30,
+          "pos_matches_demo_direction": 30,
+          "mean_pos_neg_action_cos": -0.8942711581786473
+        },
+        "put_in_take_out": {
+          "n": 30,
+          "full_action_reversal": 29,
+          "projected_axis_reversal": null,
+          "latent_reversal": 30,
+          "pos_matches_demo_direction": 30,
+          "mean_pos_neg_action_cos": -0.7643160512049992
+        },
+        "open_close": {
+          "n": 30,
+          "full_action_reversal": 0,
+          "projected_axis_reversal": null,
+          "latent_reversal": 1,
+          "pos_matches_demo_direction": 30,
+          "mean_pos_neg_action_cos": 0.9348303526639938
+        },
+        "left_right": {
+          "n": 30,
+          "full_action_reversal": 23,
+          "projected_axis_reversal": null,
+          "latent_reversal": 30,
+          "pos_matches_demo_direction": null,
+          "mean_pos_neg_action_cos": -0.4926527788241704
+        }
+      }
+    },
+    "unseen_adverbs": {
+      "trials": 160,
+      "correct": 37,
+      "accuracy": 0.23125,
+      "mean_fast_slow_speed_ratio": 1.0008074802667397,
+      "mean_direction_cos": 0.9968967774882913
+    }
+  }
+}

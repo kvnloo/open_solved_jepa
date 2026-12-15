@@ -1,0 +1,378 @@
+{
+  "args": {
+    "base_ckpt": "/tmp/osj/ckpts/platonic_intact.pt",
+    "repo_root": "/tmp/osj/repo",
+    "siglip_dir": "google/siglip-base-patch16-224",
+    "task_ids": "0,1,2,3,4,5,6,7,8,9",
+    "eval_episodes": 2,
+    "train_steps": 300,
+    "batch_size": 32,
+    "lr": 0.001,
+    "seed": 11,
+    "device": null,
+    "out_dir": "/tmp/osj/out/w1_all",
+    "gcs_sync": "gs://kraj-gpu-credits-phase0/open-solved-jepa-sprint/r2b_results/w1_all",
+    "skip_closed_loop": false,
+    "load_heads": "/tmp/osj/ckpts/wall1_heads.pt",
+    "merge": null
+  },
+  "cache_seconds": 23.948127802000045,
+  "equivalence_max_diff": {
+    "C": 0.0,
+    "A": 0.0
+  },
+  "train": {},
+  "offline_val_exact5tick": {
+    "BASE": {
+      "pose_nmse": 0.1092131898816054,
+      "n_updates": 1665
+    },
+    "C": {
+      "pose_nmse": 0.10119908924281665,
+      "n_updates": 1665
+    },
+    "A": {
+      "pose_nmse": 0.10010876293942982,
+      "n_updates": 1665
+    }
+  },
+  "offline_drift": {
+    "C": {
+      "1": {
+        "h_norm": 4.506970890363058,
+        "dh_norm": 4.506970890363058,
+        "delta_over_std": 0.021803415659815074,
+        "gate": 0.573783540725708,
+        "n": 30
+      },
+      "8": {
+        "h_norm": 5.32387052377065,
+        "dh_norm": 1.3076386978228887,
+        "delta_over_std": 0.01901795153195659,
+        "gate": 0.5691697229941686,
+        "n": 30
+      },
+      "16": {
+        "h_norm": 4.940755542119344,
+        "dh_norm": 1.1808124343554178,
+        "delta_over_std": 0.01940137312437097,
+        "gate": 0.5799283360441526,
+        "n": 30
+      },
+      "32": {
+        "h_norm": 6.384999974568685,
+        "dh_norm": 1.069019584854444,
+        "delta_over_std": 0.03247816044216355,
+        "gate": 0.7170721014340719,
+        "n": 30
+      },
+      "48": {
+        "h_norm": 5.7400427913665775,
+        "dh_norm": 0.9782466292381287,
+        "delta_over_std": 0.029609689004719258,
+        "gate": 0.7577773284912109,
+        "n": 25
+      }
+    },
+    "A": {
+      "1": {
+        "h_norm": 7.681180206934611,
+        "dh_norm": 7.681180206934611,
+        "delta_over_std": 0.07421942862371604,
+        "gate": 0.9805778384208679,
+        "n": 30
+      },
+      "8": {
+        "h_norm": 6.513911342620849,
+        "dh_norm": 1.7017928123474122,
+        "delta_over_std": 0.03251292556524277,
+        "gate": 0.7955915788809459,
+        "n": 30
+      },
+      "16": {
+        "h_norm": 6.030594778060913,
+        "dh_norm": 1.7076275964577994,
+        "delta_over_std": 0.03438803410778443,
+        "gate": 0.7819670935471853,
+        "n": 30
+      },
+      "32": {
+        "h_norm": 6.556943702697754,
+        "dh_norm": 1.4935702542463938,
+        "delta_over_std": 0.036393073635796705,
+        "gate": 0.8045053477088611,
+        "n": 30
+      },
+      "48": {
+        "h_norm": 6.703148746490479,
+        "dh_norm": 1.6333989989757538,
+        "delta_over_std": 0.04568043626844883,
+        "gate": 0.9318777298927308,
+        "n": 25
+      }
+    }
+  },
+  "thresholds": {
+    "libero10_min": 16,
+    "libero10_n": 30,
+    "macro_min": 65,
+    "macro_n": 120
+  },
+  "closed_loop": {
+    "per_task": [
+      {
+        "task_id": 0,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 1,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 2,
+        "language": "turn on the stove and put the moka pot on it",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "A": [
+          true,
+          true
+        ]
+      },
+      {
+        "task_id": 3,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "BASE": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          true
+        ],
+        "A": [
+          true,
+          true
+        ]
+      },
+      {
+        "task_id": 4,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 5,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "BASE": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "A": [
+          true,
+          true
+        ]
+      },
+      {
+        "task_id": 6,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 7,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 8,
+        "language": "put both moka pots on the stove",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      },
+      {
+        "task_id": 9,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "BASE": [
+          false,
+          false
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "A": [
+          false,
+          false
+        ]
+      }
+    ],
+    "aggregate": {
+      "BASE": {
+        "successes": 4,
+        "episodes": 20,
+        "sr": 0.2
+      },
+      "C": {
+        "successes": 4,
+        "episodes": 20,
+        "sr": 0.2
+      },
+      "A": {
+        "successes": 6,
+        "episodes": 20,
+        "sr": 0.3
+      }
+    },
+    "drift": {
+      "C": {
+        "1": {
+          "h_norm": 2.949941575527191,
+          "dh_norm": 2.949941575527191,
+          "delta_over_std": 0.012442832859233022,
+          "gate": 0.580920647084713,
+          "n": 20
+        },
+        "8": {
+          "h_norm": 5.781002831459046,
+          "dh_norm": 0.8249028861522675,
+          "delta_over_std": 0.02392676970921457,
+          "gate": 0.6004126042127609,
+          "n": 20
+        },
+        "16": {
+          "h_norm": 5.068014991283417,
+          "dh_norm": 1.1928314462304115,
+          "delta_over_std": 0.018904870422556997,
+          "gate": 0.6133246548473835,
+          "n": 20
+        },
+        "32": {
+          "h_norm": 5.371733498573303,
+          "dh_norm": 0.5018785714171827,
+          "delta_over_std": 0.021699713612906634,
+          "gate": 0.6284637197852134,
+          "n": 20
+        },
+        "48": {
+          "h_norm": 4.893726123703851,
+          "dh_norm": 0.6130270620601045,
+          "delta_over_std": 0.019844975943366688,
+          "gate": 0.6899061815606223,
+          "n": 18
+        }
+      },
+      "A": {
+        "1": {
+          "h_norm": 6.57113436460495,
+          "dh_norm": 6.57113436460495,
+          "delta_over_std": 0.060194593854248524,
+          "gate": 0.9623927533626556,
+          "n": 20
+        },
+        "8": {
+          "h_norm": 7.08799831867218,
+          "dh_norm": 1.5414050042629241,
+          "delta_over_std": 0.03900349447503686,
+          "gate": 0.8618904054164886,
+          "n": 20
+        },
+        "16": {
+          "h_norm": 6.153083992004395,
+          "dh_norm": 2.061552844941616,
+          "delta_over_std": 0.034502763859927656,
+          "gate": 0.8167400747537613,
+          "n": 20
+        },
+        "32": {
+          "h_norm": 6.169428014755249,
+          "dh_norm": 1.0986234180629253,
+          "delta_over_std": 0.03207832709886134,
+          "gate": 0.8514344841241837,
+          "n": 20
+        },
+        "48": {
+          "h_norm": 6.29194090101454,
+          "dh_norm": 1.11245724827879,
+          "delta_over_std": 0.03861369068423907,
+          "gate": 0.8838204145431519,
+          "n": 18
+        }
+      }
+    }
+  }
+}

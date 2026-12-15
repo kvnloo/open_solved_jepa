@@ -1,0 +1,158 @@
+{
+  "mode": "staged",
+  "thresholds": {
+    "lo": 0.049013125151395796,
+    "hi": 0.058297766000032426,
+    "miss": 0.01953146606683731,
+    "otsu": 0.05365544557571411
+  },
+  "min_dwell": 2,
+  "base": {
+    "clean": {
+      "n_episodes": 15,
+      "sr": 0.4666666666666667,
+      "initial_grasp_rate": 0.4666666666666667,
+      "wrong_object_grasp_rate": 0.0,
+      "transfer_given_grasp_rate": 1.0,
+      "n_initial_grasp": 7,
+      "plan_latency_ms": {
+        "p50": 8.670413000004373,
+        "p95": 9.187256999979354,
+        "p99": 11.0204561999808,
+        "max": 11.271292999992966,
+        "n": 561
+      },
+      "encoder_eff_rank": 28.73822021484375,
+      "projector_eff_rank": 20.552804946899414
+    },
+    "midair_yank": {
+      "n_episodes": 15,
+      "sr": 0.13333333333333333,
+      "initial_grasp_rate": 0.3333333333333333,
+      "wrong_object_grasp_rate": 0.0,
+      "transfer_given_grasp_rate": 0.4,
+      "n_initial_grasp": 5,
+      "plan_latency_ms": {
+        "p50": 8.9387110000132,
+        "p95": 9.515037099995993,
+        "p99": 11.170592540007645,
+        "max": 11.58725099998037,
+        "n": 670
+      },
+      "encoder_eff_rank": 25.45810890197754,
+      "projector_eff_rank": 15.623969078063965
+    },
+    "clutter_2red": {
+      "n_episodes": 15,
+      "sr": 0.4666666666666667,
+      "initial_grasp_rate": 0.4666666666666667,
+      "wrong_object_grasp_rate": 0.0,
+      "transfer_given_grasp_rate": 1.0,
+      "n_initial_grasp": 7,
+      "plan_latency_ms": {
+        "p50": 8.933662499998718,
+        "p95": 10.649017999983808,
+        "p99": 11.33326121002085,
+        "max": 12.273608999976204,
+        "n": 560
+      },
+      "encoder_eff_rank": 28.20380973815918,
+      "projector_eff_rank": 20.030044555664062
+    },
+    "overall": {
+      "mean_sr": 0.35555555555555557,
+      "plan_latency_ms": {
+        "p50": 8.857395000006818,
+        "p95": 9.798747499985438,
+        "p99": 11.1900457000047,
+        "max": 12.273608999976204,
+        "n": 1791
+      },
+      "latency_within_budget_p99": false,
+      "latency_budget_ms": 6.0,
+      "eval_seeds": [
+        200,
+        214
+      ]
+    }
+  },
+  "staged": {
+    "clean": {
+      "n_episodes": 15,
+      "sr": 0.0,
+      "initial_grasp_rate": 0.4666666666666667,
+      "wrong_object_grasp_rate": 0.0,
+      "transfer_given_grasp_rate": 0.0,
+      "n_initial_grasp": 7,
+      "plan_latency_ms": {
+        "p50": 9.24106299999039,
+        "p95": 9.710790800022549,
+        "p99": 11.624901999912254,
+        "max": 11.803123000049709,
+        "n": 705
+      },
+      "encoder_eff_rank": 22.241920471191406,
+      "projector_eff_rank": 14.279244422912598
+    },
+    "midair_yank": {
+      "n_episodes": 15,
+      "sr": 0.26666666666666666,
+      "initial_grasp_rate": 0.4666666666666667,
+      "wrong_object_grasp_rate": 0.0,
+      "transfer_given_grasp_rate": 0.5714285714285714,
+      "n_initial_grasp": 7,
+      "plan_latency_ms": {
+        "p50": 9.244677000083357,
+        "p95": 10.825748499939891,
+        "p99": 11.748783500024729,
+        "max": 11.999707999962084,
+        "n": 651
+      },
+      "encoder_eff_rank": 25.867265701293945,
+      "projector_eff_rank": 15.300536155700684
+    },
+    "clutter_2red": {
+      "n_episodes": 15,
+      "sr": 0.0,
+      "initial_grasp_rate": 0.4666666666666667,
+      "wrong_object_grasp_rate": 0.0,
+      "transfer_given_grasp_rate": 0.0,
+      "n_initial_grasp": 7,
+      "plan_latency_ms": {
+        "p50": 9.088141000006544,
+        "p95": 10.222099199995679,
+        "p99": 11.595569239957516,
+        "max": 12.005742000042119,
+        "n": 705
+      },
+      "encoder_eff_rank": 21.991920471191406,
+      "projector_eff_rank": 14.0013427734375
+    },
+    "overall": {
+      "mean_sr": 0.08888888888888889,
+      "plan_latency_ms": {
+        "p50": 9.187181000015698,
+        "p95": 10.197980000043572,
+        "p99": 11.633414400012043,
+        "max": 12.005742000042119,
+        "n": 2061
+      },
+      "latency_within_budget_p99": false,
+      "latency_budget_ms": 6.0,
+      "eval_seeds": [
+        200,
+        214
+      ]
+    }
+  },
+  "phase": {
+    "episodes": 45,
+    "mean_switches": 4.113636363636363,
+    "max_switches": 8
+  },
+  "paired_delta_sr": {
+    "clean": -0.4666666666666667,
+    "midair_yank": 0.13333333333333333,
+    "clutter_2red": -0.4666666666666667
+  }
+}
